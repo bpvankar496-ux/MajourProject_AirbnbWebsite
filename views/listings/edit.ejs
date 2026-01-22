@@ -1,0 +1,114 @@
+
+<% layout('/layouts/boilerplate') %>
+
+<div class="container mt-4">
+  <h2 class="mb-4">Edit Your Listing</h2>
+
+  <form
+    method="POST"
+    action="/listings/<%= listing._id %>?_method=PUT"
+    class="row g-3 needs-validation"
+    novalidate
+    enctype="multipart/form-data"
+  >
+
+    <!-- Title -->
+    <div class="col-md-6">
+      <label class="form-label">Title</label>
+      <input
+        type="text"
+        name="listing[title]"
+        value="<%= listing.title %>"
+        class="form-control"
+        required
+      />
+      <div class="invalid-feedback">
+        Title is required
+      </div>
+    </div> 
+
+    <!-- Original Image -->
+    <div class="col-md-6">
+      <label class="form-label">Original Listing Image</label><br/>
+      <img src="<%= originalImageUrl %>" class="img-fluid" alt="Original Image" style="max-height: 200px;" />
+    </div>
+
+    <!-- Upload New Image -->
+    <div class="col-md-6">
+      <label class="form-label">Upload New Image</label>
+      <input
+        type="file"
+        name="listing[image]"
+        class="form-control"
+      />
+    </div>
+
+    <!-- Price -->
+    <div class="col-md-4">
+      <label class="form-label">Price (₹)</label>
+      <input
+        type="number"
+        name="listing[price]"
+        value="<%= listing.price %>"
+        class="form-control"
+        min="1"
+        required
+      />
+      <div class="invalid-feedback">
+        Please enter a valid price
+      </div>
+    </div>
+
+    <!-- Country -->
+    <div class="col-md-4">
+      <label class="form-label">Country</label>
+      <input
+        type="text"
+        name="listing[country]"
+        value="<%= listing.country %>"
+        class="form-control"
+        required
+      />
+      <div class="invalid-feedback">
+        Country is required
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="col-md-4">
+      <label class="form-label">Location</label>
+      <input
+        type="text"
+        name="listing[location]"
+        value="<%= listing.location %>"
+        class="form-control"
+        required
+      />
+      <div class="invalid-feedback">
+        Location is required
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="col-12">
+      <label class="form-label">Description</label>
+      <textarea
+        name="listing[description]"
+        class="form-control"
+        rows="4"
+        required
+      ><%= listing.description %></textarea>
+      <div class="invalid-feedback">
+        Description cannot be empty
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12">
+      <button class="btn btn-primary btn-lg edit-btn">
+        Update Listing
+      </button>
+    </div>
+
+  </form>
+</div>

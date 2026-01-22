@@ -1,0 +1,109 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="mb-4">Create a New Listing</h2>
+
+  <form
+    method="POST"
+    action="/listings"
+    class="row g-3 needs-validation"
+    novalidate
+    enctype="multipart/form-data"
+  >
+    <!-- Title -->
+    <div class="col-md-6">
+      <label class="form-label">Title</label>
+      <input
+        type="text"
+        name="listing[title]"
+        class="form-control"
+        placeholder="Enter title"
+        required
+      />
+      <div class="invalid-feedback">
+        Title is required
+      </div>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="col-md-6">
+      <label class="form-label">Upload Listing Image</label>
+      <input
+        type="file"
+        name="listing[image]"
+        class="form-control"
+        required
+      />
+      <div class="invalid-feedback">
+        Image is required
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="col-md-4">
+      <label class="form-label">Price (₹)</label>
+      <input
+        type="number"
+        name="listing[price]"
+        class="form-control"
+        placeholder="Enter price"
+        min="1"
+        required
+      />
+      <div class="invalid-feedback">
+        Please enter a valid price
+      </div>
+    </div>
+
+    <!-- Country -->
+    <div class="col-md-4">
+      <label class="form-label">Country</label>
+      <input
+        type="text"
+        name="listing[country]"
+        class="form-control"
+        placeholder="Enter country"
+        required
+      />
+      <div class="invalid-feedback">
+        Country is required
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="col-md-4">
+      <label class="form-label">Location</label>
+      <input
+        type="text"
+        name="listing[location]"
+        class="form-control"
+        placeholder="Enter location"
+        required
+      />
+      <div class="invalid-feedback">
+        Location is required
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="col-12">
+      <label class="form-label">Description</label>
+      <textarea
+        name="listing[description]"
+        class="form-control"
+        placeholder="Enter description"
+        rows="4"
+        required
+      ></textarea>
+      <div class="invalid-feedback">
+        Description cannot be empty
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12">
+      <button class="btn btn-primary btn-lg add-btn">Add Listing</button>
+    </div>
+  </form>
+</div>
